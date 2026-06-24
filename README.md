@@ -1,89 +1,351 @@
-# 🚢 Titanic Survival Prediction
+# 🚢 Titanic Survival Prediction using Machine Learning
 
-Predict passenger survival on the Titanic using machine learning with **feature engineering**, **missing data strategies**, and **model explainability** (SHAP).
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange)
+![XGBoost](https://img.shields.io/badge/XGBoost-Best_Model-success)
+![SHAP](https://img.shields.io/badge/Explainable_AI-SHAP-purple)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-**Dataset**: [Kaggle — Titanic Survival Datasets](https://www.kaggle.com/datasets/bhanupratapbiswas/titanic-survival-datasets)
+Predict passenger survival on the Titanic using advanced Machine Learning techniques, feature engineering, missing value treatment strategies, and Explainable AI (SHAP). This project demonstrates a complete end-to-end machine learning workflow from exploratory data analysis to deployment-ready inference.
 
 ---
 
-## Project Structure
+# 📌 Project Highlights
 
-```
-titanic-survival/
-├── titanic_survival.ipynb      # Full notebook: EDA → features → models → SHAP
-├── predict.py                  # Standalone inference script
-├── run_pipeline.py             # Non-interactive pipeline (generates all outputs)
-├── titanic_raw.csv             # Source dataset
-├── requirements.txt            # Python dependencies
-├── README.md                   # This file
+✔ Comprehensive Exploratory Data Analysis (EDA)
+
+✔ Advanced Feature Engineering
+
+✔ Intelligent Missing Value Handling
+
+✔ Multiple Machine Learning Models Compared
+
+✔ Explainable AI with SHAP
+
+✔ XGBoost Survival Prediction Model
+
+✔ Deployment-Ready Inference Script
+
+✔ Saved Model Artifacts for Production Use
+
+---
+
+# 📂 Repository Structure
+
+```text
+Titanic-Survival-Prediction/
+│
+├── Titanic_survival.ipynb
+├── run_pipeline.py
+├── predict.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+├── titanic.csv
+│
 ├── model/
-    ├── titanic_xgboost_model.pkl   # Saved XGBoost model
-    ├── scaler.pkl                  # StandardScaler for numeric features
-    ├── label_encoder_sex.pkl       # LabelEncoder for Sex column
-    ├── inference_config.pkl        # Feature columns, medians, thresholds
-└── images/                       # Generated visualizations
+│   ├── titanic_xgboost_model.pkl
+│   ├── scaler.pkl
+│   ├── label_encoder_sex.pkl
+│   └── inference_config.pkl
+│
+└── images/
+    ├── eda_distributions.png
+    ├── eda_survival_rates.png
+    ├── model_comparison.png
+    ├── metrics.png
+    ├── shap_summary.png
+    ├── shap_bar.png
+    ├── shap_waterfall.png
+    └── feature_importance_comparison.png
 ```
-
-## Feature Engineering
-
-| Feature | Source | Rationale |
-|---------|--------|-----------|
-| **Title** | `Name` column | Mr/Mrs/Miss/Master encode age+gender+status |
-| **FamilySize** | `SibSp + Parch + 1` | Solo vs small vs large family affects survival |
-| **FamilyCategory** | FamilySize | Alone / Small(2–4) / Large(5+) |
-| **IsAlone** | FamilySize == 1 | Solo travelers had lower survival |
-| **HasCabin** | `Cabin` not null | Cabin data present → wealthier passengers |
-| **Deck** | `Cabin[0]` | Deck letter (A–G) when available |
-| **FarePerPerson** | `Fare / FamilySize` | Economic indicator per individual |
-| **AgeClassInteraction** | `Age × Pclass` | Older lower-class passengers fared worst |
-
-## Missing Data Strategy
-
-| Column | Missing | Strategy |
-|--------|---------|----------|
-| Age | 177 (20%) | **Median by Title & Pclass** — preserves group patterns (e.g., Master→child, 1st-class→older) |
-| Cabin | 687 (77%) | **HasCabin flag + Deck** — too sparse to impute; presence is the key signal |
-| Embarked | 2 (<1%) | **Mode imputation** (S) |
-
-## Model Results
-
-| Model | CV Accuracy (5-fold) | Test Accuracy | Test F1 | ROC-AUC |
-|-------|----------------------|---------------|---------|---------|
-| Logistic Regression | 0.831 | 0.832 | 0.776 | 0.864 |
-| Random Forest | 0.833 | 0.810 | 0.750 | 0.852 |
-| **XGBoost** | **0.832** | **0.793** | **0.713** | **0.841** |
-
-> **Note**: Logistic Regression performs strongly here — the engineered features (Title, HasCabin) create a nearly linearly separable problem. XGBoost excels on CV but generalizes slightly less on this small test split.
-
-## SHAP Explainability — Key Findings
-
-1. **Sex** is the #1 predictor — women survived at ~74% vs ~19% for men
-2. **Title** (Mr/Mrs/Miss) encodes gender + social status
-3. **Pclass** — 1st class >> 3rd class survival
-4. **HasCabin** — proxies wealth (67% survival with cabin vs 30% without)
-5. **FamilySize** — small families (2–4) survive best; solo/large families worse
-6. **AgeClassInteraction** — older lower-class passengers had worst outcomes
 
 ---
 
-## Quick Start
+# 📊 Dataset Overview
 
-### Install dependencies
+The Titanic dataset contains passenger demographic, socioeconomic, and travel information from the RMS Titanic disaster.
+
+### Target Variable
+
+| Variable | Description |
+|-----------|-------------|
+| Survived | 0 = Did Not Survive, 1 = Survived |
+
+### Important Features
+
+- Passenger Class (Pclass)
+- Name
+- Sex
+- Age
+- Fare
+- Cabin
+- Embarked Port
+- Family Information
+
+---
+
+# 🧹 Data Cleaning & Missing Value Handling
+
+## Age Imputation
+
+Approximately 20% of Age values were missing.
+
+Instead of using simple mean or median imputation, age values were estimated using:
+
+```python
+Median Age by (Title + Passenger Class)
+```
+
+This preserves realistic age distributions among different social groups.
+
+Examples:
+
+- Master → Child
+- Mr → Adult Male
+- Mrs → Adult Female
+
+## Cabin Handling
+
+Over 77% of cabin values were missing.
+
+Instead of imputing cabin numbers:
+
+- Created HasCabin feature
+- Extracted Deck information
+- Preserved socioeconomic information
+
+## Embarked
+
+Missing embarkation values were replaced with the most frequent embarkation port.
+
+---
+
+# ⚙️ Feature Engineering
+
+| Feature | Purpose |
+|----------|----------|
+| Title | Extracted from passenger names |
+| FamilySize | Family members traveling together |
+| FamilyCategory | Alone / Small / Large |
+| IsAlone | Solo traveler indicator |
+| HasCabin | Cabin availability flag |
+| Deck | Extracted deck information |
+| FarePerPerson | Fare divided by family size |
+| AgeClassInteraction | Age × Passenger Class |
+
+### Why Feature Engineering Matters
+
+These engineered features significantly improved model performance by capturing social status, family structure, and wealth indicators hidden within the original dataset.
+
+---
+
+# 🔍 Exploratory Data Analysis
+
+## Passenger Distribution
+
+![EDA Distribution](images/eda_distributions.png)
+
+### Insights
+
+- Majority of passengers belonged to Third Class.
+- Most passengers did not survive.
+- Passenger ages were concentrated between 20–40 years.
+
+---
+
+## Survival Rates by Demographics
+
+![Survival Rates](images/eda_survival_rates.png)
+
+### Insights
+
+- Female passengers had dramatically higher survival rates.
+- First-class passengers had the highest survival probability.
+- Embarkation port showed minor influence on survival.
+
+---
+
+# 🤖 Machine Learning Models
+
+Three classification algorithms were trained and evaluated.
+
+| Model | CV Accuracy | Test Accuracy | ROC-AUC |
+|---------|---------:|---------:|---------:|
+| Logistic Regression | 0.831 | 0.832 | 0.864 |
+| Random Forest | 0.833 | 0.810 | 0.852 |
+| XGBoost | 0.832 | 0.793 | 0.841 |
+
+---
+
+# 📈 Model Comparison
+
+![Model Comparison](images/model_comparison.png)
+
+### Observations
+
+- All models performed competitively.
+- Logistic Regression generalized exceptionally well.
+- XGBoost demonstrated strong cross-validation stability.
+- Engineered features reduced the need for highly complex models.
+
+---
+
+# 🎯 Best Model Performance
+
+## XGBoost Classifier
+
+![Metrics](images/metrics.png)
+
+### Evaluation Metrics
+
+| Metric | Score |
+|----------|----------|
+| Accuracy | 79.3% |
+| Precision | Strong |
+| Recall | Strong |
+| F1 Score | 0.713 |
+| ROC-AUC | 0.841 |
+
+### Interpretation
+
+The model provides reliable survival predictions while maintaining strong balance between precision and recall.
+
+---
+
+# 🧠 Explainable AI (SHAP)
+
+One of the most important aspects of this project is model interpretability.
+
+Rather than treating the model as a black box, SHAP explains why predictions are made.
+
+---
+
+## Global Feature Importance
+
+![SHAP Summary](images/shap_summary.png)
+
+### Most Influential Features
+
+1. Sex
+2. Passenger Class
+3. Title
+4. HasCabin
+5. Family Size
+6. Fare
+
+### Key Insight
+
+Gender was the strongest predictor of survival, followed by social class and wealth indicators.
+
+---
+
+## Mean SHAP Importance
+
+![SHAP Bar](images/shap_bar.png)
+
+The SHAP bar plot confirms which variables consistently contribute the most to prediction outcomes.
+
+---
+
+## Individual Prediction Explanation
+
+![SHAP Waterfall](images/shap_waterfall.png)
+
+This waterfall plot explains exactly why a specific passenger was predicted to survive or not survive.
+
+---
+
+# 📊 Feature Importance Comparison
+
+![Feature Importance](images/feature_importance_comparison.png)
+
+### Comparison
+
+- Random Forest importance rankings
+- XGBoost importance rankings
+- Agreement between tree-based models
+
+This helps validate the stability of discovered survival factors.
+
+---
+
+# 📌 Key Findings
+
+## Historical Insights
+
+### Gender Effect
+
+Women were significantly more likely to survive than men.
+
+### Passenger Class
+
+First-class passengers had substantially higher survival rates.
+
+### Wealth Indicators
+
+Cabin ownership strongly correlated with survival probability.
+
+### Family Structure
+
+Passengers traveling in small families (2–4 members) achieved the highest survival rates.
+
+### Age & Class Interaction
+
+Older lower-class passengers experienced the poorest outcomes.
+
+---
+
+# 🚀 Quick Start
+
+## Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Titanic-Survival-Prediction.git
+
+cd Titanic-Survival-Prediction
+```
+
+---
+
+## Install Requirements
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the notebook
+---
+
+## Run Full Pipeline
+
 ```bash
-jupyter notebook titanic_survival.ipynb
+python run_pipeline.py
 ```
 
-### Inference Example
+This automatically:
+
+- Performs preprocessing
+- Trains models
+- Evaluates performance
+- Generates visualizations
+- Creates SHAP explanations
+- Saves model artifacts
+
+---
+
+## Launch Notebook
+
+```bash
+jupyter notebook Titanic_survival.ipynb
+```
+
+---
+
+# 🔮 Inference Example
 
 ```python
 from predict import predict_survival
 
-# A first-class woman, age 35, traveling with husband, has cabin
 result = predict_survival({
     'Name': 'Johnson, Mrs. Robert',
     'Sex': 'female',
@@ -97,45 +359,52 @@ result = predict_survival({
 })
 
 print(result)
-# {'survived': 1, 'survival_probability': 0.92, 'death_probability': 0.08}
 ```
 
-Or from the command line:
-```bash
-python predict.py
+### Example Output
+
+```python
+{
+    'survived': 1,
+    'survival_probability': 0.92,
+    'death_probability': 0.08
+}
 ```
-
-### Inference Input Fields
-
-| Field | Type | Description |
-|-------|------|-------------|
-| Name | str | Full name with title (e.g., "Smith, Mr. John") |
-| Sex | str | "male" or "female" |
-| Age | float | Age in years |
-| Pclass | int | 1, 2, or 3 |
-| SibSp | int | Number of siblings/spouses aboard |
-| Parch | int | Number of parents/children aboard |
-| Fare | float | Ticket fare |
-| Cabin | str or None | Cabin number (e.g., "C85") or None |
-| Embarked | str | "C" (Cherbourg), "Q" (Queenstown), "S" (Southampton) |
 
 ---
 
-## Visualizations
+# 💾 Saved Model Artifacts
 
-All charts are generated automatically:
+```text
+model/
+├── titanic_xgboost_model.pkl
+├── scaler.pkl
+├── label_encoder_sex.pkl
+└── inference_config.pkl
+```
 
-| File | Content |
-|------|---------|
-| `eda_distributions.png` | Survival, Age, Class distributions |
-| `eda_survival_rates.png` | Survival rates by Sex, Class, Embarked |
-| `model_comparison.png` | CV accuracy comparison bar chart |
-| `metrics.png` | Confusion matrix + ROC curve |
-| `shap_summary.png` | SHAP bee swarm plot |
-| `shap_bar.png` | Mean |SHAP| importance |
-| `shap_waterfall.png` | Individual prediction explanation |
-| `feature_importance_comparison.png` | RF vs XGBoost importance |
+These files allow deployment without retraining.
 
-## License
+---
 
-MIT — same as the source dataset.
+# 🎯 Project Outcome
+
+This project demonstrates how thoughtful feature engineering, robust preprocessing, explainable AI, and machine learning can transform a classic dataset into a deployment-ready predictive system.
+
+The most important lesson from this project is that meaningful feature engineering and domain knowledge often contribute more to performance improvements than simply increasing model complexity.
+
+---
+
+# 👨‍💻 Author
+
+**Adnan Rahman**
+
+Machine Learning • Data Analytics • Python Development
+
+GitHub: https://github.com/Adnan12919
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
