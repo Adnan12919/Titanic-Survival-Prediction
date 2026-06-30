@@ -10,7 +10,7 @@ Predict passenger survival on the Titanic using advanced Machine Learning techni
 
 ---
 
-# 📌 Project Highlights
+# Project Highlights
 
 ✔ Comprehensive Exploratory Data Analysis (EDA)
 
@@ -30,7 +30,7 @@ Predict passenger survival on the Titanic using advanced Machine Learning techni
 
 ---
 
-# 📂 Repository Structure
+# Repository Structure
 
 ```text
 Titanic-Survival-Prediction/
@@ -62,7 +62,7 @@ Titanic-Survival-Prediction/
 
 ---
 
-# 📊 Dataset Overview
+# Dataset Overview
 
 The Titanic dataset contains passenger demographic, socioeconomic, and travel information from the RMS Titanic disaster.
 
@@ -85,7 +85,7 @@ The Titanic dataset contains passenger demographic, socioeconomic, and travel in
 
 ---
 
-# 🧹 Data Cleaning & Missing Value Handling
+# Data Cleaning & Missing Value Handling
 
 ## Age Imputation
 
@@ -121,7 +121,7 @@ Missing embarkation values were replaced with the most frequent embarkation port
 
 ---
 
-# ⚙️ Feature Engineering
+# Feature Engineering
 
 | Feature | Purpose |
 |----------|----------|
@@ -140,7 +140,7 @@ These engineered features significantly improved model performance by capturing 
 
 ---
 
-# 🔍 Exploratory Data Analysis
+# Exploratory Data Analysis
 
 ## Passenger Distribution
 
@@ -166,7 +166,7 @@ These engineered features significantly improved model performance by capturing 
 
 ---
 
-# 🤖 Machine Learning Models
+# Machine Learning Models
 
 Three classification algorithms were trained and evaluated.
 
@@ -178,7 +178,7 @@ Three classification algorithms were trained and evaluated.
 
 ---
 
-# 📈 Model Comparison
+# Model Comparison
 
 ![Model Comparison](images/model_comparison.png)
 
@@ -191,7 +191,7 @@ Three classification algorithms were trained and evaluated.
 
 ---
 
-# 🎯 Best Model Performance
+# Best Model Performance
 
 ## XGBoost Classifier
 
@@ -213,7 +213,7 @@ The model provides reliable survival predictions while maintaining strong balanc
 
 ---
 
-# 🧠 Explainable AI (SHAP)
+# Explainable AI (SHAP)
 
 One of the most important aspects of this project is model interpretability.
 
@@ -256,7 +256,7 @@ This waterfall plot explains exactly why a specific passenger was predicted to s
 
 ---
 
-# 📊 Feature Importance Comparison
+# Feature Importance Comparison
 
 ![Feature Importance](images/feature_importance_comparison.png)
 
@@ -270,7 +270,7 @@ This helps validate the stability of discovered survival factors.
 
 ---
 
-# 📌 Key Findings
+# Key Findings
 
 ## Historical Insights
 
@@ -296,7 +296,7 @@ Older lower-class passengers experienced the poorest outcomes.
 
 ---
 
-# 🚀 Quick Start
+# Quick Start
 
 ## Clone Repository
 
@@ -341,7 +341,7 @@ jupyter notebook Titanic_survival.ipynb
 
 ---
 
-# 🔮 Inference Example
+# Inference Example
 
 ```python
 from predict import predict_survival
@@ -373,7 +373,7 @@ print(result)
 
 ---
 
-# 💾 Saved Model Artifacts
+# Saved Model Artifacts
 
 ```text
 model/
@@ -387,7 +387,7 @@ These files allow deployment without retraining.
 
 ---
 
-# 🎯 Project Outcome
+# Project Outcome
 
 This project demonstrates how thoughtful feature engineering, robust preprocessing, explainable AI, and machine learning can transform a classic dataset into a deployment-ready predictive system.
 
@@ -395,7 +395,7 @@ The most important lesson from this project is that meaningful feature engineeri
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 **Adnan Rahman**
 
@@ -405,6 +405,6 @@ GitHub: https://github.com/Adnan12919
 
 ---
 
-## 📜 License
+## License
 
 This project is licensed under the MIT License.
