@@ -12,21 +12,21 @@ Predict passenger survival on the Titanic using advanced Machine Learning techni
 
 # Project Highlights
 
-✔ Comprehensive Exploratory Data Analysis (EDA)
+ Comprehensive Exploratory Data Analysis (EDA)
 
-✔ Advanced Feature Engineering
+ Advanced Feature Engineering
 
-✔ Intelligent Missing Value Handling
+ Intelligent Missing Value Handling
 
-✔ Multiple Machine Learning Models Compared
+ Multiple Machine Learning Models Compared
 
-✔ Explainable AI with SHAP
+ Explainable AI with SHAP
 
-✔ XGBoost Survival Prediction Model
+ XGBoost Survival Prediction Model
 
-✔ Deployment-Ready Inference Script
+ Deployment-Ready Inference Script
 
-✔ Saved Model Artifacts for Production Use
+ Saved Model Artifacts for Production Use
 
 ---
 
@@ -400,8 +400,6 @@ The most important lesson from this project is that meaningful feature engineeri
 **Adnan Rahman**
 
 Machine Learning • Data Analytics • Python Development
-
-GitHub: https://github.com/Adnan12919
 
 ---
 
